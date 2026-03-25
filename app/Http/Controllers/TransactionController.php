@@ -29,7 +29,9 @@ class TransactionController extends Controller
      */
     public function store(StoreTransactionRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        
     }
 
     /**

@@ -11,7 +11,7 @@ class StoreTransactionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,13 @@ class StoreTransactionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'products' => 'required|array:total_product,product_id',
+            'user_id' => 'required|exist:users',
         ];
+    }
+
+    public function messages()
+    {
+        return parent::messages();
     }
 }

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->decimal("sub_total", 12, 2)->comment("Untuk total masing-masing produk");
             $table->foreignIdFor(Product::class)->nullable()->constrained()->nullOnDelete();
             $table->foreignIdFor(Transaction::class)->constrained()->cascadeOnDelete();
+
             $table->timestamps();
         });
     }
