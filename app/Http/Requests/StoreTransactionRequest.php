@@ -22,8 +22,10 @@ class StoreTransactionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'products' => 'required|array:total_product,product_id',
-            'user_id' => 'required|exist:users',
+            'user_id' => 'required|exists:users,id',
+            'products' => 'required|array|min:1',
+            'products.*.product_id' => 'required|exists:products,id',
+            'products.*.total_product' => 'required|min:1',
         ];
     }
 

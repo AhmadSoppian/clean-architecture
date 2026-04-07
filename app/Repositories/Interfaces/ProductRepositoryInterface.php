@@ -13,6 +13,8 @@ interface ProductRepositoryInterface
     public function createProduct(array $data); // Sesuaikan return type jika perlu
     
     public function getProduct();
+
+    public function updateStock(int $id, int $stock): void;
     
     public function findProduct($id): ?Product; // Tambahkan parameter $id
     

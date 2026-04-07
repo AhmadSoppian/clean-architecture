@@ -44,6 +44,12 @@ class ProductRepository implements ProductRepositoryInterface
         return false;
     }
 
+    public function updateStock(int $id, int $stock): void 
+    {
+        $product = $this->findProduct($id);
+        $product->update(['stock' => $stock]);
+    }
+
     public function destroyProduct($id): bool
     {
         $product = $this->findProduct($id);

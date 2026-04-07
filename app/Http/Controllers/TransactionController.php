@@ -5,9 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Transaction;
 use App\Http\Requests\StoreTransactionRequest;
 use App\Http\Requests\UpdateTransactionRequest;
+use App\Services\PaymentService;
 
 class TransactionController extends Controller
 {
+    private $paymentService;
+
+    public function __construct(PaymentService $paymentService)
+    {
+        $this->paymentService = $paymentService;
+    }
     /**
      * Display a listing of the resource.
      */
@@ -30,8 +37,8 @@ class TransactionController extends Controller
     public function store(StoreTransactionRequest $request)
     {
         $data = $request->validated();
-
-        
+        // logika disini masuk ke service 
+        $payment = $this->paymentService->proccessNewPayment($data);
     }
 
     /**
